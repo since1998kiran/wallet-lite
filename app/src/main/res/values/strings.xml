@@ -1,3 +1,27 @@
 <resources>
     <string name="app_name">WalletLite</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome to WalletLite</string>
+    <string name="login_subtitle">Sign in to view your accounts</string>
+    <string name="login_email_hint">Email</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_button">Sign In</string>
+    <string name="login_demo_credentials">Demo: demo@example.com / password123</string>
+    <string name="login_error_empty_fields">Please enter both email and password</string>
+    <string name="login_error_invalid_credentials">Invalid email or password</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_empty_accounts">No accounts available</string>
+    <string name="menu_logout">Logout</string>
+
+    <!-- Statement -->
+    <string name="statement_empty">No transactions in the last 30 days</string>
+    <string name="statement_balance_after">Balance: %s</string>
+    <string name="transaction_type_deposit">Deposit</string>
+    <string name="transaction_type_payment">Payment</string>
+
+    <!-- Common -->
+    <string name="amount_unknown">—</string>
+    <string name="date_unknown">—</string>
 </resources>

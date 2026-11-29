@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <color name="transaction_deposit">#FF006D32</color>
+    <color name="transaction_deposit_bg">#F1F8F4</color>
+    <color name="transaction_payment">#FFB3261E</color>
+    <color name="transaction_payment_bg">#FDF2F1</color>
 </resources>
