@@ -55,4 +55,46 @@ public class MoneyFormatterTest {
         String result = MoneyFormatter.format(new BigDecimal("100.00"), null);
         assertEquals("", result);
     }
+
+    @Test
+    public void formatSigned_positiveUsd_returnsPlusDollar() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("500.00"), Currency.getInstance("USD"));
+        assertEquals("+$500.00", result);
+    }
+
+    @Test
+    public void formatSigned_negativeUsd_returnsMinusDollar() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("-120.00"), Currency.getInstance("USD"));
+        assertEquals("-$120.00", result);
+    }
+
+    @Test
+    public void formatSigned_zero_returnsPlusZero() {
+        String result = MoneyFormatter.formatSigned(BigDecimal.ZERO, Currency.getInstance("USD"));
+        assertEquals("+$0.00", result);
+    }
+
+    @Test
+    public void formatSigned_positiveEur_returnsPlusEuro() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("500.00"), Currency.getInstance("EUR"));
+        assertEquals("+€500.00", result);
+    }
+
+    @Test
+    public void formatSigned_negativeEur_returnsMinusEuro() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("-120.00"), Currency.getInstance("EUR"));
+        assertEquals("-€120.00", result);
+    }
+
+    @Test
+    public void formatSigned_positiveSgd_returnsPlusSSymbol() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("500.00"), Currency.getInstance("SGD"));
+        assertEquals("+S$500.00", result);
+    }
+
+    @Test
+    public void formatSigned_negativeSgd_returnsMinusSSymbol() {
+        String result = MoneyFormatter.formatSigned(new BigDecimal("-120.00"), Currency.getInstance("SGD"));
+        assertEquals("-S$120.00", result);
+    }
 }
