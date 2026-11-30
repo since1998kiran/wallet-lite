@@ -73,11 +73,11 @@ public final class TransactionAdapter extends RecyclerView.Adapter<TransactionAd
 
             boolean isDeposit = transaction.getType() == TransactionType.DEPOSIT;
             String amountPrefix = isDeposit ? "+" : "-";
-            String amountText = amountPrefix + MoneyFormatter.formatPlain(transaction.getAmount(), transaction.getCurrency());
+            String amountText = amountPrefix + MoneyFormatter.format(transaction.getAmount(), transaction.getCurrency());
             amountTextView.setText(amountText);
             amountTextView.setTextColor(context.getColor(isDeposit ? R.color.transaction_deposit : R.color.transaction_payment));
 
-            balanceTextView.setText(context.getString(R.string.statement_balance_after, MoneyFormatter.formatPlain(transaction.getBalanceAfter(), transaction.getCurrency())));
+            balanceTextView.setText(context.getString(R.string.statement_balance_after, MoneyFormatter.format(transaction.getBalanceAfter(), transaction.getCurrency())));
 
             typeTextView.setText(isDeposit ? R.string.transaction_type_deposit : R.string.transaction_type_payment);
             typeTextView.setBackgroundResource(isDeposit ? R.drawable.bg_transaction_type_deposit : R.drawable.bg_transaction_type_payment);

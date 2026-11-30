@@ -24,59 +24,51 @@ public final class InMemoryWalletDataSource implements WalletDataSource {
         Currency sgd = Currency.getInstance("SGD");
 
         accounts = List.of(
-                new Account("acc_usd", "USD Checking", usd, new BigDecimal("2500.00")),
-                new Account("acc_eur", "EUR Savings", eur, new BigDecimal("1800.50")),
-                new Account("acc_sgd", "SGD Current", sgd, new BigDecimal("5000.00"))
+                new Account("acc_usd", "USD Checking", usd, new BigDecimal("12450.00")),
+                new Account("acc_eur", "EUR Savings", eur, new BigDecimal("4820.00")),
+                new Account("acc_sgd", "SGD Current", sgd, new BigDecimal("8250.00"))
         );
 
         List<Transaction> txList = new ArrayList<>();
 
-        txList.add(new Transaction("tx_1", "acc_usd", TransactionType.DEPOSIT,
-                new BigDecimal("1000.00"), usd, new BigDecimal("1000.00"),
-                now.minusSeconds(86400 * 5), "Salary deposit"));
+        txList.add(new Transaction("tx_1", "acc_usd", TransactionType.PAYMENT,
+                new BigDecimal("120.00"), usd, new BigDecimal("12450.00"),
+                now.minusSeconds(86400 * 1), "Payment"));
 
-        txList.add(new Transaction("tx_2", "acc_usd", TransactionType.PAYMENT,
-                new BigDecimal("150.00"), usd, new BigDecimal("850.00"),
-                now.minusSeconds(86400 * 4), "Grocery store"));
+        txList.add(new Transaction("tx_2", "acc_usd", TransactionType.DEPOSIT,
+                new BigDecimal("500.00"), usd, new BigDecimal("12570.00"),
+                now.minusSeconds(86400 * 3), "Deposit"));
 
-        txList.add(new Transaction("tx_3", "acc_usd", TransactionType.DEPOSIT,
-                new BigDecimal("500.00"), usd, new BigDecimal("1350.00"),
-                now.minusSeconds(86400 * 3), "Freelance payment"));
+        txList.add(new Transaction("tx_3", "acc_usd", TransactionType.PAYMENT,
+                new BigDecimal("80.00"), usd, new BigDecimal("12070.00"),
+                now.minusSeconds(86400 * 7), "Payment"));
 
-        txList.add(new Transaction("tx_4", "acc_usd", TransactionType.PAYMENT,
-                new BigDecimal("200.00"), usd, new BigDecimal("1150.00"),
-                now.minusSeconds(86400 * 2), "Electric bill"));
+        txList.add(new Transaction("tx_4", "acc_usd", TransactionType.DEPOSIT,
+                new BigDecimal("5000.00"), usd, new BigDecimal("12150.00"),
+                now.minusSeconds(86400 * 35), "Older deposit"));
 
-        txList.add(new Transaction("tx_5", "acc_usd", TransactionType.PAYMENT,
-                new BigDecimal("50.00"), usd, new BigDecimal("1100.00"),
-                now.minusSeconds(86400 * 1), "Coffee shop"));
+        txList.add(new Transaction("tx_5", "acc_usd", TransactionType.DEPOSIT,
+                new BigDecimal("7150.00"), usd, new BigDecimal("7150.00"),
+                now.minusSeconds(86400 * 45), "Initial deposit"));
 
-        txList.add(new Transaction("tx_6", "acc_usd", TransactionType.DEPOSIT,
-                new BigDecimal("1400.00"), usd, new BigDecimal("2500.00"),
-                now.minusSeconds(86400 * 0), "Bonus deposit"));
+        txList.add(new Transaction("tx_6", "acc_eur", TransactionType.DEPOSIT,
+                new BigDecimal("2000.00"), eur, new BigDecimal("2000.00"),
+                now.minusSeconds(86400 * 45), "Initial deposit (older than 30 days)"));
 
         txList.add(new Transaction("tx_7", "acc_eur", TransactionType.DEPOSIT,
-                new BigDecimal("800.00"), eur, new BigDecimal("800.00"),
-                now.minusSeconds(86400 * 10), "Initial deposit"));
+                new BigDecimal("1000.00"), eur, new BigDecimal("3000.00"),
+                now.minusSeconds(86400 * 10), "Deposit"));
 
-        txList.add(new Transaction("tx_8", "acc_eur", TransactionType.PAYMENT,
-                new BigDecimal("120.00"), eur, new BigDecimal("680.00"),
-                now.minusSeconds(86400 * 8), "Restaurant"));
+        txList.add(new Transaction("tx_8", "acc_eur", TransactionType.DEPOSIT,
+                new BigDecimal("1000.00"), eur, new BigDecimal("4000.00"),
+                now.minusSeconds(86400 * 5), "Deposit"));
 
         txList.add(new Transaction("tx_9", "acc_eur", TransactionType.DEPOSIT,
-                new BigDecimal("400.00"), eur, new BigDecimal("1080.00"),
-                now.minusSeconds(86400 * 6), "Refund"));
+                new BigDecimal("820.00"), eur, new BigDecimal("4820.00"),
+                now.minusSeconds(86400 * 1), "Deposit"));
 
-        txList.add(new Transaction("tx_10", "acc_eur", TransactionType.PAYMENT,
-                new BigDecimal("200.00"), eur, new BigDecimal("880.00"),
-                now.minusSeconds(86400 * 4), "Transport"));
-
-        txList.add(new Transaction("tx_11", "acc_eur", TransactionType.DEPOSIT,
-                new BigDecimal("920.50"), eur, new BigDecimal("1800.50"),
-                now.minusSeconds(86400 * 2), "Salary"));
-
-        txList.add(new Transaction("tx_12", "acc_sgd", TransactionType.DEPOSIT,
-                new BigDecimal("5000.00"), sgd, new BigDecimal("5000.00"),
+        txList.add(new Transaction("tx_10", "acc_sgd", TransactionType.DEPOSIT,
+                new BigDecimal("8250.00"), sgd, new BigDecimal("8250.00"),
                 now.minusSeconds(86400 * 45), "Initial deposit (older than 30 days)"));
 
         transactions = Collections.unmodifiableList(txList);

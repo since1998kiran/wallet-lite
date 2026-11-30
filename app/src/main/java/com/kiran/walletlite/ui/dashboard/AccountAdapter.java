@@ -1,6 +1,5 @@
 package com.kiran.walletlite.ui.dashboard;
 
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,14 +18,12 @@ import java.util.List;
 public final class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.AccountViewHolder> {
     private final List<Account> accounts = new ArrayList<>();
     private final OnAccountClickListener listener;
-    private final Context context;
 
     public interface OnAccountClickListener {
         void onAccountClick(Account account);
     }
 
-    public AccountAdapter(Context context, OnAccountClickListener listener) {
-        this.context = context;
+    public AccountAdapter(OnAccountClickListener listener) {
         this.listener = listener;
     }
 
@@ -77,7 +74,7 @@ public final class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.Ac
         public void bind(Account account) {
             nameTextView.setText(account.getName());
             currencyTextView.setText(account.getCurrency().getCurrencyCode());
-            balanceTextView.setText(MoneyFormatter.format(context, account.getBalance(), account.getCurrency()));
+            balanceTextView.setText(MoneyFormatter.format(account.getBalance(), account.getCurrency()));
         }
     }
 }

@@ -41,7 +41,7 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
         progressBar = findViewById(R.id.progressBar);
         emptyTextView = findViewById(R.id.emptyTextView);
 
-        adapter = new AccountAdapter(this, this);
+        adapter = new AccountAdapter(this);
         accountsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         accountsRecyclerView.setAdapter(adapter);
 

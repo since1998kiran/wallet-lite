@@ -1,34 +1,36 @@
 package com.kiran.walletlite.ui.common;
 
-import android.content.Context;
-
 import java.math.BigDecimal;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.Currency;
 import java.util.Locale;
+import java.util.Map;
 
 public final class MoneyFormatter {
+    private static final Locale FORMAT_LOCALE = Locale.US;
+    private static final Map<String, String> SYMBOL_OVERRIDES = Map.of(
+            "SGD", "S$"
+    );
+
     private MoneyFormatter() {}
 
-    public static String format(Context context, BigDecimal amount, Currency currency) {
-        if (amount == null || currency == null) {
-            return context.getString(com.kiran.walletlite.R.string.amount_unknown);
-        }
-        NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.getDefault());
-        formatter.setCurrency(currency);
-        formatter.setMinimumFractionDigits(currency.getDefaultFractionDigits());
-        formatter.setMaximumFractionDigits(currency.getDefaultFractionDigits());
-        return formatter.format(amount);
-    }
-
-    public static String formatPlain(BigDecimal amount, Currency currency) {
+    public static String format(BigDecimal amount, Currency currency) {
         if (amount == null || currency == null) {
             return "";
         }
-        NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
-        formatter.setCurrency(currency);
-        formatter.setMinimumFractionDigits(currency.getDefaultFractionDigits());
-        formatter.setMaximumFractionDigits(currency.getDefaultFractionDigits());
-        return formatter.format(amount);
+        NumberFormat baseFormatter = NumberFormat.getCurrencyInstance(FORMAT_LOCALE);
+        baseFormatter.setCurrency(currency);
+        baseFormatter.setMinimumFractionDigits(2);
+        baseFormatter.setMaximumFractionDigits(2);
+
+        String override = SYMBOL_OVERRIDES.get(currency.getCurrencyCode());
+        if (override != null) {
+            DecimalFormatSymbols symbols = new DecimalFormatSymbols(FORMAT_LOCALE);
+            symbols.setCurrencySymbol(override);
+            ((DecimalFormat) baseFormatter).setDecimalFormatSymbols(symbols);
+        }
+        return baseFormatter.format(amount);
     }
 }
