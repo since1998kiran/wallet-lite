@@ -17,7 +17,7 @@ public final class LoginViewModel extends ViewModel {
     private final LoginUseCase loginUseCase;
     private final ExecutorService executorService;
     private final MutableLiveData<UiState<Void>> uiState = new MutableLiveData<>();
-    private final MutableLiveData<Event<Void>> navigationEvent = new MutableLiveData<>();
+    private final MutableLiveData<Event<Object>> navigationEvent = new MutableLiveData<>();
     private boolean isLoading = false;
 
     public LoginViewModel(LoginUseCase loginUseCase, ExecutorService executorService) {
@@ -29,7 +29,7 @@ public final class LoginViewModel extends ViewModel {
         return uiState;
     }
 
-    public LiveData<Event<Void>> getNavigationEvent() {
+    public LiveData<Event<Object>> getNavigationEvent() {
         return navigationEvent;
     }
 
@@ -44,7 +44,7 @@ public final class LoginViewModel extends ViewModel {
             isLoading = false;
             if (result.isSuccess()) {
                 uiState.postValue(new UiState.Success<>(null));
-                navigationEvent.postValue(new Event<>(null));
+                navigationEvent.postValue(new Event<>(new Object()));
             } else {
                 int messageResId = mapErrorToStringRes(result.getError());
                 uiState.postValue(new UiState.Error<>(messageResId));

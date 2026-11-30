@@ -18,7 +18,7 @@ public final class DashboardViewModel extends ViewModel {
     private final LogoutUseCase logoutUseCase;
     private final ExecutorService executorService;
     private final MutableLiveData<UiState<List<Account>>> uiState = new MutableLiveData<>();
-    private final MutableLiveData<Event<Void>> logoutEvent = new MutableLiveData<>();
+    private final MutableLiveData<Event<Object>> logoutEvent = new MutableLiveData<>();
 
     public DashboardViewModel(GetAccountsUseCase getAccountsUseCase, LogoutUseCase logoutUseCase,
                               ExecutorService executorService) {
@@ -32,7 +32,7 @@ public final class DashboardViewModel extends ViewModel {
         return uiState;
     }
 
-    public LiveData<Event<Void>> getLogoutEvent() {
+    public LiveData<Event<Object>> getLogoutEvent() {
         return logoutEvent;
     }
 
@@ -51,7 +51,7 @@ public final class DashboardViewModel extends ViewModel {
     public void logout() {
         executorService.execute(() -> {
             logoutUseCase.execute();
-            logoutEvent.postValue(new Event<>(null));
+            logoutEvent.postValue(new Event<>(new Object()));
         });
     }
 }
