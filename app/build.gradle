@@ -14,8 +14,6 @@ android {
         targetSdk 37
         versionCode 1
         versionName "1.0"
-
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -35,10 +33,8 @@ dependencies {
     implementation libs.appcompat
     implementation libs.constraintlayout
     implementation libs.material
+    implementation libs.recyclerview
     implementation libs.lifecycle.viewmodel
     implementation libs.lifecycle.livedata
     testImplementation libs.junit
-    testImplementation libs.arch.core.testing
-    androidTestImplementation libs.espresso.core
-    androidTestImplementation libs.ext.junit
 }
