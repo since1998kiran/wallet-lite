@@ -31,4 +31,9 @@ public final class Credentials {
     public int hashCode() {
         return Objects.hash(email, password);
     }
+
+    @Override
+    public String toString() {
+        return "Credentials{email='" + email + "'}";
+    }
 }
