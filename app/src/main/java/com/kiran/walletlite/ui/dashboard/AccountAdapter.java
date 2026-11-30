@@ -5,26 +5,38 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.util.List;
+
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.kiran.walletlite.R;
 import com.kiran.walletlite.domain.model.Account;
 import com.kiran.walletlite.ui.common.MoneyFormatter;
 
-import java.util.ArrayList;
-import java.util.List;
+public final class AccountAdapter extends ListAdapter<Account, AccountAdapter.AccountViewHolder> {
 
-public final class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.AccountViewHolder> {
-    private final List<Account> accounts = new ArrayList<>();
     private final OnAccountClickListener listener;
 
-    public interface OnAccountClickListener {
-        void onAccountClick(Account account);
+    public AccountAdapter(OnAccountClickListener listener) {
+        super(diffCallback());
+        this.listener = listener;
     }
 
-    public AccountAdapter(OnAccountClickListener listener) {
-        this.listener = listener;
+    private static DiffUtil.ItemCallback<Account> diffCallback() {
+        return new DiffUtil.ItemCallback<Account>() {
+            @Override
+            public boolean areItemsTheSame(@NonNull Account oldItem, @NonNull Account newItem) {
+                return oldItem.getId().equals(newItem.getId());
+            }
+
+            @Override
+            public boolean areContentsTheSame(@NonNull Account oldItem, @NonNull Account newItem) {
+                return oldItem.equals(newItem);
+            }
+        };
     }
 
     @NonNull
@@ -37,19 +49,16 @@ public final class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.Ac
 
     @Override
     public void onBindViewHolder(@NonNull AccountViewHolder holder, int position) {
-        Account account = accounts.get(position);
+        Account account = getItem(position);
         holder.bind(account);
     }
 
-    @Override
-    public int getItemCount() {
-        return accounts.size();
+    public void setAccounts(List<Account> accounts) {
+        submitList(accounts);
     }
 
-    public void setAccounts(List<Account> accounts) {
-        this.accounts.clear();
-        this.accounts.addAll(accounts);
-        notifyDataSetChanged();
+    public interface OnAccountClickListener {
+        void onAccountClick(Account account);
     }
 
     final class AccountViewHolder extends RecyclerView.ViewHolder {
@@ -66,7 +75,7 @@ public final class AccountAdapter extends RecyclerView.Adapter<AccountAdapter.Ac
             itemView.setOnClickListener(v -> {
                 int position = getAdapterPosition();
                 if (position != RecyclerView.NO_POSITION && listener != null) {
-                    listener.onAccountClick(accounts.get(position));
+                    listener.onAccountClick(getItem(position));
                 }
             });
         }

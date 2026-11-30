@@ -18,8 +18,4 @@ public final class DateFormatter {
         }
         return FORMATTER.withZone(zone).format(instant);
     }
-
-    public static String format(Instant instant) {
-        return format(instant, ZoneId.systemDefault());
-    }
 }

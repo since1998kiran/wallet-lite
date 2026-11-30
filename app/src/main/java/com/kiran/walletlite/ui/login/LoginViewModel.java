@@ -11,18 +11,18 @@ import com.kiran.walletlite.domain.usecase.LoginUseCase;
 import com.kiran.walletlite.ui.common.Event;
 import com.kiran.walletlite.ui.common.UiState;
 
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executor;
 
 public final class LoginViewModel extends ViewModel {
     private final LoginUseCase loginUseCase;
-    private final ExecutorService executorService;
+    private final Executor executor;
     private final MutableLiveData<UiState<Void>> uiState = new MutableLiveData<>();
     private final MutableLiveData<Event<Object>> navigationEvent = new MutableLiveData<>();
     private boolean isLoading = false;
 
-    public LoginViewModel(LoginUseCase loginUseCase, ExecutorService executorService) {
+    public LoginViewModel(LoginUseCase loginUseCase, Executor executor) {
         this.loginUseCase = loginUseCase;
-        this.executorService = executorService;
+        this.executor = executor;
     }
 
     public LiveData<UiState<Void>> getUiState() {
@@ -39,17 +39,19 @@ public final class LoginViewModel extends ViewModel {
         }
         isLoading = true;
         uiState.postValue(new UiState.Loading<>());
-        executorService.execute(() -> {
-            LoginResult result = loginUseCase.execute(email, password);
-            isLoading = false;
-            if (result.isSuccess()) {
-                uiState.postValue(new UiState.Success<>(null));
-                navigationEvent.postValue(new Event<>(new Object()));
-            } else {
-                int messageResId = mapErrorToStringRes(result.getError());
-                uiState.postValue(new UiState.Error<>(messageResId));
-            }
-        });
+        executor.execute(() -> executeLogin(email, password));
+    }
+
+    private void executeLogin(String email, String password) {
+        LoginResult result = loginUseCase.execute(email, password);
+        isLoading = false;
+        if (result.isSuccess()) {
+            uiState.postValue(new UiState.Success<>(null));
+            navigationEvent.postValue(new Event<>(new Object()));
+        } else {
+            int messageResId = mapErrorToStringRes(result.getError());
+            uiState.postValue(new UiState.Error<>(messageResId));
+        }
     }
 
     private int mapErrorToStringRes(LoginError error) {

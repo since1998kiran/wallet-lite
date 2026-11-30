@@ -18,6 +18,8 @@ import com.kiran.walletlite.WalletApp;
 import com.kiran.walletlite.di.AppContainer;
 import com.kiran.walletlite.domain.model.Account;
 import com.kiran.walletlite.ui.common.Event;
+import com.kiran.walletlite.ui.common.LoginGuard;
+import com.kiran.walletlite.ui.common.StateRenderer;
 import com.kiran.walletlite.ui.common.UiState;
 import com.kiran.walletlite.ui.login.LoginActivity;
 import com.kiran.walletlite.ui.statement.StatementActivity;
@@ -35,6 +37,10 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        AppContainer container = ((WalletApp) getApplication()).getAppContainer();
+        LoginGuard.guard(container, this);
+
         setContentView(R.layout.activity_dashboard);
 
         accountsRecyclerView = findViewById(R.id.accountsRecyclerView);
@@ -45,7 +51,6 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
         accountsRecyclerView.setLayoutManager(new LinearLayoutManager(this));
         accountsRecyclerView.setAdapter(adapter);
 
-        AppContainer container = ((WalletApp) getApplication()).getAppContainer();
         viewModel = new ViewModelProvider(this, new DashboardViewModelFactory(container))
                 .get(DashboardViewModel.class);
 
@@ -55,22 +60,10 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
 
     private void observeUiState() {
         viewModel.getUiState().observe(this, uiState -> {
-            if (uiState instanceof UiState.Loading) {
-                showLoading(true);
-            } else if (uiState instanceof UiState.Success) {
-                showLoading(false);
-                List<Account> accounts = ((UiState.Success<List<Account>>) uiState).getData();
+            StateRenderer.render(uiState, progressBar, emptyTextView, emptyTextView, () -> {}, uiState1 -> {
+                List<Account> accounts = uiState1.getData();
                 adapter.setAccounts(accounts);
-                emptyTextView.setVisibility(View.GONE);
-            } else if (uiState instanceof UiState.Empty) {
-                showLoading(false);
-                emptyTextView.setText(((UiState.Empty<?>) uiState).getMessageResId());
-                emptyTextView.setVisibility(View.VISIBLE);
-            } else if (uiState instanceof UiState.Error) {
-                showLoading(false);
-                emptyTextView.setText(((UiState.Error<?>) uiState).getMessageResId());
-                emptyTextView.setVisibility(View.VISIBLE);
-            }
+            });
         });
     }
 

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.kiran.walletlite.di.AppContainer;
 import com.kiran.walletlite.domain.usecase.LoginUseCase;
 
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executor;
 
 public final class LoginViewModelFactory implements ViewModelProvider.Factory {
     private final AppContainer container;
@@ -19,8 +19,8 @@ public final class LoginViewModelFactory implements ViewModelProvider.Factory {
     public <T extends ViewModel> T create(Class<T> modelClass) {
         if (modelClass.isAssignableFrom(LoginViewModel.class)) {
             LoginUseCase loginUseCase = container.getLoginUseCase();
-            ExecutorService executorService = container.getExecutorService();
-            return modelClass.cast(new LoginViewModel(loginUseCase, executorService));
+            Executor executor = container.getExecutorService();
+            return modelClass.cast(new LoginViewModel(loginUseCase, executor));
         }
         throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
     }

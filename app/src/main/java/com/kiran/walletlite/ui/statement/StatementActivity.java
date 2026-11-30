@@ -16,8 +16,9 @@ import com.kiran.walletlite.WalletApp;
 import com.kiran.walletlite.di.AppContainer;
 import com.kiran.walletlite.domain.model.Transaction;
 import com.kiran.walletlite.ui.common.Event;
+import com.kiran.walletlite.ui.common.LoginGuard;
+import com.kiran.walletlite.ui.common.StateRenderer;
 import com.kiran.walletlite.ui.common.UiState;
-import com.kiran.walletlite.ui.login.LoginActivity;
 
 import java.util.List;
 
@@ -38,10 +39,7 @@ public final class StatementActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         AppContainer container = ((WalletApp) getApplication()).getAppContainer();
-        if (!container.getAuthRepository().isLoggedIn()) {
-            redirectToLogin();
-            return;
-        }
+        LoginGuard.guard(container, this);
 
         setContentView(R.layout.activity_statement);
 
@@ -65,24 +63,13 @@ public final class StatementActivity extends AppCompatActivity {
 
     private void observeUiState() {
         viewModel.getUiState().observe(this, uiState -> {
-            if (uiState instanceof UiState.Loading) {
-                showLoading(true);
-            } else if (uiState instanceof UiState.Success) {
-                showLoading(false);
-                StatementResult result = (StatementResult) ((UiState.Success<?>) uiState).getData();
+            StateRenderer.render(uiState, progressBar, emptyTextView, emptyTextView, () -> viewModel.retry(), uiState1 -> {
+                StatementResult result = (StatementResult) uiState1.getData();
                 accountNameTextView.setText(result.getAccountName());
                 accountBalanceTextView.setText(getString(R.string.statement_balance, result.getFormattedBalance()));
                 adapter.setTransactions(result.getTransactions());
                 emptyTextView.setVisibility(View.GONE);
-            } else if (uiState instanceof UiState.Empty) {
-                showLoading(false);
-                emptyTextView.setText(((UiState.Empty<?>) uiState).getMessageResId());
-                emptyTextView.setVisibility(View.VISIBLE);
-            } else if (uiState instanceof UiState.Error) {
-                showLoading(false);
-                emptyTextView.setText(((UiState.Error<?>) uiState).getMessageResId());
-                emptyTextView.setVisibility(View.VISIBLE);
-            }
+            });
         });
     }
 
@@ -93,10 +80,4 @@ public final class StatementActivity extends AppCompatActivity {
         accountBalanceTextView.setVisibility(loading ? View.GONE : View.VISIBLE);
     }
 
-    private void redirectToLogin() {
-        Intent intent = new Intent(this, LoginActivity.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
-    }
 }

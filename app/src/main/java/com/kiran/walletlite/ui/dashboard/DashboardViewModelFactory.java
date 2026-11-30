@@ -7,7 +7,7 @@ import com.kiran.walletlite.di.AppContainer;
 import com.kiran.walletlite.domain.usecase.GetAccountsUseCase;
 import com.kiran.walletlite.domain.usecase.LogoutUseCase;
 
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executor;
 
 public final class DashboardViewModelFactory implements ViewModelProvider.Factory {
     private final AppContainer container;
@@ -21,8 +21,8 @@ public final class DashboardViewModelFactory implements ViewModelProvider.Factor
         if (modelClass.isAssignableFrom(DashboardViewModel.class)) {
             GetAccountsUseCase getAccountsUseCase = container.getGetAccountsUseCase();
             LogoutUseCase logoutUseCase = container.getLogoutUseCase();
-            ExecutorService executorService = container.getExecutorService();
-            return modelClass.cast(new DashboardViewModel(getAccountsUseCase, logoutUseCase, executorService));
+            Executor executor = container.getExecutorService();
+            return modelClass.cast(new DashboardViewModel(getAccountsUseCase, logoutUseCase, executor));
         }
         throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
     }

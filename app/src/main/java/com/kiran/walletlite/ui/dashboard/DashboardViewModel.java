@@ -11,20 +11,21 @@ import com.kiran.walletlite.ui.common.Event;
 import com.kiran.walletlite.ui.common.UiState;
 
 import java.util.List;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executor;
 
 public final class DashboardViewModel extends ViewModel {
     private final GetAccountsUseCase getAccountsUseCase;
     private final LogoutUseCase logoutUseCase;
-    private final ExecutorService executorService;
+    private final Executor executor;
     private final MutableLiveData<UiState<List<Account>>> uiState = new MutableLiveData<>();
     private final MutableLiveData<Event<Object>> logoutEvent = new MutableLiveData<>();
+    private boolean isLoading = false;
 
     public DashboardViewModel(GetAccountsUseCase getAccountsUseCase, LogoutUseCase logoutUseCase,
-                              ExecutorService executorService) {
+                              Executor executor) {
         this.getAccountsUseCase = getAccountsUseCase;
         this.logoutUseCase = logoutUseCase;
-        this.executorService = executorService;
+        this.executor = executor;
         loadAccounts();
     }
 
@@ -38,7 +39,7 @@ public final class DashboardViewModel extends ViewModel {
 
     private void loadAccounts() {
         uiState.postValue(new UiState.Loading<>());
-        executorService.execute(() -> {
+        executor.execute(() -> {
             List<Account> accounts = getAccountsUseCase.execute();
             if (accounts.isEmpty()) {
                 uiState.postValue(new UiState.Empty<>(com.kiran.walletlite.R.string.dashboard_empty_accounts));
@@ -49,7 +50,7 @@ public final class DashboardViewModel extends ViewModel {
     }
 
     public void logout() {
-        executorService.execute(() -> {
+        executor.execute(() -> {
             logoutUseCase.execute();
             logoutEvent.postValue(new Event<>(new Object()));
         });

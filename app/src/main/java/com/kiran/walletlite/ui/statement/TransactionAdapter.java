@@ -6,7 +6,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import java.time.ZoneId;
+import java.util.List;
+
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.kiran.walletlite.R;
@@ -15,15 +20,27 @@ import com.kiran.walletlite.domain.model.TransactionType;
 import com.kiran.walletlite.ui.common.DateFormatter;
 import com.kiran.walletlite.ui.common.MoneyFormatter;
 
-import java.util.ArrayList;
-import java.util.List;
+public final class TransactionAdapter extends ListAdapter<Transaction, TransactionAdapter.TransactionViewHolder> {
 
-public final class TransactionAdapter extends RecyclerView.Adapter<TransactionAdapter.TransactionViewHolder> {
-    private final List<Transaction> transactions = new ArrayList<>();
     private final Context context;
 
     public TransactionAdapter(Context context) {
+        super(diffCallback());
         this.context = context;
+    }
+
+    private static DiffUtil.ItemCallback<Transaction> diffCallback() {
+        return new DiffUtil.ItemCallback<Transaction>() {
+            @Override
+            public boolean areItemsTheSame(@NonNull Transaction oldItem, @NonNull Transaction newItem) {
+                return oldItem.getId().equals(newItem.getId());
+            }
+
+            @Override
+            public boolean areContentsTheSame(@NonNull Transaction oldItem, @NonNull Transaction newItem) {
+                return oldItem.equals(newItem);
+            }
+        };
     }
 
     @NonNull
@@ -36,19 +53,12 @@ public final class TransactionAdapter extends RecyclerView.Adapter<TransactionAd
 
     @Override
     public void onBindViewHolder(@NonNull TransactionViewHolder holder, int position) {
-        Transaction transaction = transactions.get(position);
+        Transaction transaction = getItem(position);
         holder.bind(transaction);
     }
 
-    @Override
-    public int getItemCount() {
-        return transactions.size();
-    }
-
     public void setTransactions(List<Transaction> transactions) {
-        this.transactions.clear();
-        this.transactions.addAll(transactions);
-        notifyDataSetChanged();
+        submitList(transactions);
     }
 
     final class TransactionViewHolder extends RecyclerView.ViewHolder {
@@ -69,7 +79,8 @@ public final class TransactionAdapter extends RecyclerView.Adapter<TransactionAd
 
         public void bind(Transaction transaction) {
             descriptionTextView.setText(transaction.getDescription());
-            dateTextView.setText(DateFormatter.format(transaction.getTimestamp()));
+
+            dateTextView.setText(DateFormatter.format(transaction.getTimestamp(), ZoneId.of("UTC")));
 
             String amountText = MoneyFormatter.formatSigned(transaction.getSignedAmount(), transaction.getCurrency());
             amountTextView.setText(amountText);
