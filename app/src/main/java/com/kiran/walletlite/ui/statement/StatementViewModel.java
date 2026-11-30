@@ -53,7 +53,7 @@ public final class StatementViewModel extends ViewModel {
             } catch (com.kiran.walletlite.domain.usecase.AccountNotFoundException e) {
                 uiState.postValue(new UiState.Error<>(com.kiran.walletlite.R.string.statement_error_unknown_account));
             } catch (Exception e) {
-                uiState.postValue(new UiState.Error<>(com.kiran.walletlite.R.string.statement_error_unknown));
+                uiState.postValue(new UiState.Error<>(com.kiran.walletlite.R.string.statement_error_unknown_fallback));
             }
         });
     }

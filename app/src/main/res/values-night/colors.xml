@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Transaction colors - Dark theme -->
+    <color name="transaction_deposit">#66BB6A</color>
+    <color name="transaction_deposit_bg">#1B5E20</color>
+    <color name="transaction_payment">#EF5350</color>
+    <color name="transaction_payment_bg">#B71C1C</color>
+
+    <!-- Amount text colors -->
+    <color name="amount_deposit">#81C784</color>
+    <color name="amount_payment">#E57373</color>
+    <color name="amount_neutral">#E0E0E0</color>
+</resources>

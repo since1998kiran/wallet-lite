@@ -4,72 +4,76 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="16dp"
+    android:padding="@dimen/transaction_row_padding"
     android:background="?attr/selectableItemBackground">
 
-    <TextView
-        android:id="@+id/transactionTypeTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="10sp"
-        android:textStyle="bold"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
-        android:background="@drawable/bg_transaction_type_deposit"
-        app:layout_constraintStart_toStartOf="parent"
+    <!-- Divider at top (except first item handled by adapter) -->
+    <View
+        android:id="@+id/transactionDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/transaction_divider_height"
+        android:background="?attr/colorSurfaceVariant"
         app:layout_constraintTop_toTopOf="parent"/>
 
+    <!-- Line 1: Date -->
+    <TextView
+        android:id="@+id/transactionDateTextView"
+        android:layout_width="@dimen/transaction_date_width"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.WalletLite.Caption"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/transactionDivider"
+        android:layout_marginTop="@dimen/spacing_small"/>
+
+    <!-- Line 1: Type + Amount -->
+    <TextView
+        android:id="@+id/transactionTypeAmountTextView"
+        android:layout_width="@dimen/transaction_type_width"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintStart_toEndOf="@id/transactionDateTextView"
+        app:layout_constraintTop_toBottomOf="@id/transactionDivider"
+        android:layout_marginStart="@dimen/spacing_small"
+        android:layout_marginTop="@dimen/spacing_small"/>
+
+    <!-- Line 2: Description -->
     <TextView
         android:id="@+id/transactionDescriptionTextView"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textColor="?attr/colorOnSurface"
+        android:textAppearance="@style/TextAppearance.WalletLite.Body"
         android:ellipsize="end"
-        android:maxLines="1"
-        app:layout_constraintStart_toEndOf="@id/transactionTypeTextView"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/transactionAmountTextView"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"/>
-
-    <TextView
-        android:id="@+id/transactionDateTextView"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:ellipsize="end"
-        android:maxLines="1"
-        app:layout_constraintStart_toEndOf="@id/transactionTypeTextView"
-        app:layout_constraintTop_toBottomOf="@id/transactionDescriptionTextView"
-        app:layout_constraintEnd_toStartOf="@id/transactionAmountTextView"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginTop="2dp"/>
-
-    <TextView
-        android:id="@+id/transactionAmountTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="?attr/colorOnSurface"
+        android:maxLines="2"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/transactionDateTextView"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_marginEnd="16dp"/>
+        android:layout_marginTop="@dimen/spacing_xsmall"/>
 
+    <!-- Line 3: Balance after -->
     <TextView
         android:id="@+id/transactionBalanceTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/transactionAmountTextView"
-        android:layout_marginEnd="16dp"
-        android:layout_marginTop="2dp"/>
+        android:textAppearance="@style/TextAppearance.WalletLite.Caption.Amount"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/transactionDescriptionTextView"
+        android:layout_marginTop="@dimen/spacing_xsmall"/>
+
+    <!-- Divider at bottom -->
+    <View
+        android:id="@+id/transactionBottomDivider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/transaction_divider_height"
+        android:background="?attr/colorSurfaceVariant"
+        app:layout_constraintTop_toBottomOf="@id/transactionBalanceTextView"
+        android:layout_marginTop="@dimen/spacing_small"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

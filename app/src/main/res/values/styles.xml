@@ -1,0 +1,104 @@
+<resources>
+    <!-- Text Appearances based on Material3 -->
+    <style name="TextAppearance.WalletLite.ScreenTitle" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.SectionTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Amount" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Amount.Deposit" parent="TextAppearance.WalletLite.Amount">
+        <item name="android:textColor">@color/amount_deposit</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Amount.Payment" parent="TextAppearance.WalletLite.Amount">
+        <item name="android:textColor">@color/amount_payment</item>
+    </style>
+
+    <style name="TextAppearance.WalletLite.Caption.Amount" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- StateRenderer shared styles -->
+    <style name="Widget.WalletLite.StateView" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/spacing_large</item>
+    </style>
+
+    <style name="Widget.WalletLite.StateView.Empty" parent="Widget.WalletLite.StateView">
+        <item name="android:textAppearance">@style/TextAppearance.WalletLite.Body</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="Widget.WalletLite.StateView.Error" parent="Widget.WalletLite.StateView">
+        <item name="android:textAppearance">@style/TextAppearance.WalletLite.Body</item>
+        <item name="android:textColor">?attr/colorError</item>
+    </style>
+
+    <style name="Widget.WalletLite.StateView.Progress" parent="Widget.WalletLite.StateView">
+        <item name="android:indeterminate">true</item>
+    </style>
+
+    <style name="Widget.WalletLite.RetryButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:minWidth">@dimen/min_touch_target</item>
+    </style>
+
+    <!-- Account card style -->
+    <style name="Widget.WalletLite.AccountCard" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_medium</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+    </style>
+
+    <!-- Transaction row divider -->
+    <style name="Widget.WalletLite.Divider" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/transaction_divider_height</item>
+        <item name="android:background">?attr/colorSurfaceVariant</item>
+    </style>
+
+    <!-- Login form styles -->
+    <style name="Widget.WalletLite.LoginForm" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+
+    <style name="Widget.WalletLite.LoginButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:layout_marginTop">@dimen/spacing_medium</item>
+        <item name="android:layout_marginBottom">@dimen/spacing_xxlarge</item>
+    </style>
+</resources>

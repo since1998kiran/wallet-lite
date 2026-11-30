@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Transaction colors - Light theme -->
+    <color name="transaction_deposit">#006D32</color>
+    <color name="transaction_deposit_bg">#E8F5E9</color>
+    <color name="transaction_payment">#C62828</color>
+    <color name="transaction_payment_bg">#FBE9E7</color>
 
-    <color name="transaction_deposit">#FF006D32</color>
-    <color name="transaction_deposit_bg">#F1F8F4</color>
-    <color name="transaction_payment">#FFB3261E</color>
-    <color name="transaction_payment_bg">#FDF2F1</color>
+    <!-- Amount text colors -->
+    <color name="amount_deposit">#006D32</color>
+    <color name="amount_payment">#C62828</color>
+    <color name="amount_neutral">#1A1A1A</color>
 </resources>

@@ -7,6 +7,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,6 +44,14 @@ public final class StatementActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_statement);
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
+        toolbar.setNavigationOnClickListener(v -> finish());
+
         transactionsRecyclerView = findViewById(R.id.transactionsRecyclerView);
         progressBar = findViewById(R.id.progressBar);
         emptyTextView = findViewById(R.id.emptyTextView);
@@ -59,6 +68,12 @@ public final class StatementActivity extends AppCompatActivity {
                 .get(StatementViewModel.class);
 
         observeUiState();
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     private void observeUiState() {
@@ -79,5 +94,4 @@ public final class StatementActivity extends AppCompatActivity {
         accountNameTextView.setVisibility(loading ? View.GONE : View.VISIBLE);
         accountBalanceTextView.setVisibility(loading ? View.GONE : View.VISIBLE);
     }
-
 }

@@ -112,7 +112,7 @@ public class StatementViewModelTest {
         assertNotNull(state);
         assertTrue(state instanceof UiState.Error);
         // Generic error message, not the exception text
-        assertEquals(com.kiran.walletlite.R.string.statement_error_unknown, ((UiState.Error<?>) state).getMessageResId());
+        assertEquals(com.kiran.walletlite.R.string.statement_error_unknown_fallback, ((UiState.Error<?>) state).getMessageResId());
     }
 
     @Test

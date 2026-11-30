@@ -7,6 +7,7 @@
     <string name="login_email_hint">Email</string>
     <string name="login_password_hint">Password</string>
     <string name="login_button">Sign In</string>
+    <string name="login_loading_description">Loading...</string>
     <string name="login_error_empty_email">Please enter your email</string>
     <string name="login_error_empty_password">Please enter your password</string>
     <string name="login_error_invalid_email_format">Please enter a valid email address</string>
@@ -15,18 +16,34 @@
 
     <!-- Dashboard -->
     <string name="dashboard_empty_accounts">No accounts available</string>
+    <string name="wallet_header">My Wallet</string>
     <string name="menu_logout">Logout</string>
 
     <!-- Statement -->
     <string name="statement_empty">No transactions in the last 30 days</string>
+    <string name="statement_section_last_30_days">Last 30 days</string>
     <string name="statement_balance">Balance: %1$s</string>
     <string name="statement_balance_after">Balance: %s</string>
     <string name="statement_error_unknown_account">Account not found</string>
-    <string name="statement_error_unknown">An unexpected error occurred. Please try again.</string>
+    <string name="statement_error_unknown_fallback">An unexpected error occurred. Please try again.</string>
     <string name="transaction_type_deposit">Deposit</string>
     <string name="transaction_type_payment">Payment</string>
+    <string name="statement_balance_after_format">Balance %1$s</string>
 
     <!-- Common -->
     <string name="amount_unknown">—</string>
     <string name="date_unknown">—</string>
+
+    <!-- StateRenderer shared strings -->
+    <string name="state_loading">Loading…</string>
+    <string name="state_empty_no_data">No data available</string>
+    <string name="state_error_generic">Something went wrong. Please try again.</string>
+    <string name="state_retry">Retry</string>
+
+    <!-- Accessibility -->
+    <string name="account_item_description">%1$s, balance %2$s, opens statement</string>
+    <string name="logout_content_description">Logout and return to login screen</string>
+    <string name="back_content_description">Back</string>
+
+    <!-- Transaction types -->
 </resources>

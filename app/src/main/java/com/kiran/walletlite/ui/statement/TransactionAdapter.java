@@ -62,35 +62,29 @@ public final class TransactionAdapter extends ListAdapter<Transaction, Transacti
     }
 
     final class TransactionViewHolder extends RecyclerView.ViewHolder {
-        private final TextView descriptionTextView;
         private final TextView dateTextView;
-        private final TextView amountTextView;
+        private final TextView typeAmountTextView;
         private final TextView balanceTextView;
-        private final TextView typeTextView;
+        private final TextView descriptionTextView;
 
         public TransactionViewHolder(@NonNull View itemView) {
             super(itemView);
-            descriptionTextView = itemView.findViewById(R.id.transactionDescriptionTextView);
             dateTextView = itemView.findViewById(R.id.transactionDateTextView);
-            amountTextView = itemView.findViewById(R.id.transactionAmountTextView);
+            typeAmountTextView = itemView.findViewById(R.id.transactionTypeAmountTextView);
             balanceTextView = itemView.findViewById(R.id.transactionBalanceTextView);
-            typeTextView = itemView.findViewById(R.id.transactionTypeTextView);
+            descriptionTextView = itemView.findViewById(R.id.transactionDescriptionTextView);
         }
 
         public void bind(Transaction transaction) {
-            descriptionTextView.setText(transaction.getDescription());
-
             dateTextView.setText(DateFormatter.format(transaction.getTimestamp(), ZoneId.of("UTC")));
 
-            String amountText = MoneyFormatter.formatSigned(transaction.getSignedAmount(), transaction.getCurrency());
-            amountTextView.setText(amountText);
-            amountTextView.setTextColor(context.getColor(
-                    transaction.getType() == TransactionType.DEPOSIT ? R.color.transaction_deposit : R.color.transaction_payment));
+            String typeAmount = MoneyFormatter.formatSigned(transaction.getSignedAmount(), transaction.getCurrency());
+            typeAmountTextView.setText(typeAmount);
 
             balanceTextView.setText(context.getString(R.string.statement_balance_after, MoneyFormatter.format(transaction.getBalanceAfter(), transaction.getCurrency())));
 
-            typeTextView.setText(transaction.getType() == TransactionType.DEPOSIT ? R.string.transaction_type_deposit : R.string.transaction_type_payment);
-            typeTextView.setBackgroundResource(transaction.getType() == TransactionType.DEPOSIT ? R.drawable.bg_transaction_type_deposit : R.drawable.bg_transaction_type_payment);
+            descriptionTextView.setText(transaction.getDescription());
+            typeAmountTextView.setBackgroundResource(transaction.getType() == TransactionType.DEPOSIT ? R.drawable.bg_transaction_type_deposit : R.drawable.bg_transaction_type_payment);
         }
     }
 }

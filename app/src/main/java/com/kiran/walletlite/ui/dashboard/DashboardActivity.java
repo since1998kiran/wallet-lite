@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.activity.OnBackPressedCallback;
 
 import com.kiran.walletlite.R;
 import com.kiran.walletlite.WalletApp;
@@ -43,6 +44,8 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
 
         setContentView(R.layout.activity_dashboard);
 
+        setupOnBackPressedDispatcher();
+
         accountsRecyclerView = findViewById(R.id.accountsRecyclerView);
         progressBar = findViewById(R.id.progressBar);
         emptyTextView = findViewById(R.id.emptyTextView);
@@ -56,6 +59,19 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
 
         observeUiState();
         observeLogoutEvent();
+    }
+
+    private void setupOnBackPressedDispatcher() {
+        OnBackPressedCallback callback = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent(DashboardActivity.this, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, callback);
     }
 
     private void observeUiState() {
