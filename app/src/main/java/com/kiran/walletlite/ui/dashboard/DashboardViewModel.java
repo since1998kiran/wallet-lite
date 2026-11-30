@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel;
 import com.kiran.walletlite.domain.model.Account;
 import com.kiran.walletlite.domain.usecase.GetAccountsUseCase;
 import com.kiran.walletlite.domain.usecase.LogoutUseCase;
+import com.kiran.walletlite.ui.common.Event;
 import com.kiran.walletlite.ui.common.UiState;
 
 import java.util.List;
@@ -17,7 +18,7 @@ public final class DashboardViewModel extends ViewModel {
     private final LogoutUseCase logoutUseCase;
     private final ExecutorService executorService;
     private final MutableLiveData<UiState<List<Account>>> uiState = new MutableLiveData<>();
-    private final MutableLiveData<Void> logoutEvent = new MutableLiveData<>();
+    private final MutableLiveData<Event<Void>> logoutEvent = new MutableLiveData<>();
 
     public DashboardViewModel(GetAccountsUseCase getAccountsUseCase, LogoutUseCase logoutUseCase,
                               ExecutorService executorService) {
@@ -31,7 +32,7 @@ public final class DashboardViewModel extends ViewModel {
         return uiState;
     }
 
-    public LiveData<Void> getLogoutEvent() {
+    public LiveData<Event<Void>> getLogoutEvent() {
         return logoutEvent;
     }
 
@@ -50,7 +51,7 @@ public final class DashboardViewModel extends ViewModel {
     public void logout() {
         executorService.execute(() -> {
             logoutUseCase.execute();
-            logoutEvent.postValue(null);
+            logoutEvent.postValue(new Event<>(null));
         });
     }
 }

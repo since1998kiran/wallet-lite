@@ -17,6 +17,7 @@ import com.kiran.walletlite.R;
 import com.kiran.walletlite.WalletApp;
 import com.kiran.walletlite.di.AppContainer;
 import com.kiran.walletlite.domain.model.Account;
+import com.kiran.walletlite.ui.common.Event;
 import com.kiran.walletlite.ui.common.UiState;
 import com.kiran.walletlite.ui.login.LoginActivity;
 import com.kiran.walletlite.ui.statement.StatementActivity;
@@ -74,11 +75,13 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
     }
 
     private void observeLogoutEvent() {
-        viewModel.getLogoutEvent().observe(this, unused -> {
-            Intent intent = new Intent(this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+        viewModel.getLogoutEvent().observe(this, event -> {
+            if (event.getContentIfNotHandled() != null) {
+                Intent intent = new Intent(this, LoginActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            }
         });
     }
 

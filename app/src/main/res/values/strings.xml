@@ -7,9 +7,11 @@
     <string name="login_email_hint">Email</string>
     <string name="login_password_hint">Password</string>
     <string name="login_button">Sign In</string>
-    <string name="login_demo_credentials">Demo: demo@example.com / password123</string>
-    <string name="login_error_empty_fields">Please enter both email and password</string>
+    <string name="login_error_empty_email">Please enter your email</string>
+    <string name="login_error_empty_password">Please enter your password</string>
+    <string name="login_error_invalid_email_format">Please enter a valid email address</string>
     <string name="login_error_invalid_credentials">Invalid email or password</string>
+    <string name="login_error_unknown">An unexpected error occurred. Please try again.</string>
 
     <!-- Dashboard -->
     <string name="dashboard_empty_accounts">No accounts available</string>

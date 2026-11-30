@@ -103,16 +103,4 @@
         app:layout_constraintStart_toStartOf="@id/loginButton"
         app:layout_constraintEnd_toEndOf="@id/loginButton"/>
 
-    <TextView
-        android:id="@+id/demoCredentialsTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/login_demo_credentials"
-        android:textSize="12sp"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginBottom="24dp"/>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>

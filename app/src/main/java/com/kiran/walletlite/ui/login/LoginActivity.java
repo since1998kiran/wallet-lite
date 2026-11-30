@@ -2,13 +2,11 @@ package com.kiran.walletlite.ui.login;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -16,6 +14,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.kiran.walletlite.R;
 import com.kiran.walletlite.WalletApp;
 import com.kiran.walletlite.di.AppContainer;
+import com.kiran.walletlite.ui.common.Event;
 import com.kiran.walletlite.ui.common.UiState;
 import com.kiran.walletlite.ui.dashboard.DashboardActivity;
 
@@ -44,6 +43,7 @@ public final class LoginActivity extends AppCompatActivity {
                 .get(LoginViewModel.class);
 
         observeUiState();
+        observeNavigation();
         setupListeners();
     }
 
@@ -54,11 +54,18 @@ public final class LoginActivity extends AppCompatActivity {
                 errorTextView.setVisibility(View.GONE);
             } else if (uiState instanceof UiState.Success) {
                 showLoading(false);
-                navigateToDashboard();
             } else if (uiState instanceof UiState.Error) {
                 showLoading(false);
                 errorTextView.setText(((UiState.Error<?>) uiState).getMessageResId());
                 errorTextView.setVisibility(View.VISIBLE);
+            }
+        });
+    }
+
+    private void observeNavigation() {
+        viewModel.getNavigationEvent().observe(this, event -> {
+            if (event.getContentIfNotHandled() != null) {
+                navigateToDashboard();
             }
         });
     }
@@ -68,14 +75,8 @@ public final class LoginActivity extends AppCompatActivity {
     }
 
     private void attemptLogin() {
-        String email = emailEditText.getText().toString().trim();
+        String email = emailEditText.getText().toString();
         String password = passwordEditText.getText().toString();
-
-        if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-            errorTextView.setText(R.string.login_error_empty_fields);
-            errorTextView.setVisibility(View.VISIBLE);
-            return;
-        }
 
         viewModel.login(email, password);
     }
