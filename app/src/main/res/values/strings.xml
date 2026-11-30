@@ -19,7 +19,10 @@
 
     <!-- Statement -->
     <string name="statement_empty">No transactions in the last 30 days</string>
+    <string name="statement_balance">Balance: %1$s</string>
     <string name="statement_balance_after">Balance: %s</string>
+    <string name="statement_error_unknown_account">Account not found</string>
+    <string name="statement_error_unknown">An unexpected error occurred. Please try again.</string>
     <string name="transaction_type_deposit">Deposit</string>
     <string name="transaction_type_payment">Payment</string>
 

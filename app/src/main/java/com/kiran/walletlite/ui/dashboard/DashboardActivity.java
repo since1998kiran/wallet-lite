@@ -109,7 +109,6 @@ public final class DashboardActivity extends AppCompatActivity implements Accoun
     public void onAccountClick(Account account) {
         Intent intent = new Intent(this, StatementActivity.class);
         intent.putExtra(StatementActivity.EXTRA_ACCOUNT_ID, account.getId());
-        intent.putExtra(StatementActivity.EXTRA_ACCOUNT_NAME, account.getName());
         startActivity(intent);
     }
 }
