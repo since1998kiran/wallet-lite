@@ -43,6 +43,10 @@ public final class Transaction {
         return amount;
     }
 
+    public BigDecimal getSignedAmount() {
+        return type == TransactionType.DEPOSIT ? amount : amount.negate();
+    }
+
     public Currency getCurrency() {
         return currency;
     }

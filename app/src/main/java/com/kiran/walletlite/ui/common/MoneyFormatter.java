@@ -33,4 +33,15 @@ public final class MoneyFormatter {
         }
         return baseFormatter.format(amount);
     }
+
+    public static String formatSigned(BigDecimal signedAmount, Currency currency) {
+        if (signedAmount == null || currency == null) {
+            return "";
+        }
+        String formatted = format(signedAmount.abs(), currency);
+        if (signedAmount.signum() < 0) {
+            return "-" + formatted;
+        }
+        return "+" + formatted;
+    }
 }

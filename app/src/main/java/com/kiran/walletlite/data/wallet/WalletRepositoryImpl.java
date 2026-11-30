@@ -27,4 +27,9 @@ public final class WalletRepositoryImpl implements WalletRepository {
     public List<Transaction> getStatement(String accountId) {
         return dataSource.getTransactions(accountId);
     }
+
+    @Override
+    public List<Transaction> getTransactions(String accountId) {
+        return dataSource.getTransactions(accountId);
+    }
 }

@@ -11,7 +11,9 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-public final class GetStatementUseCase {
+public class GetStatementUseCase {
+    private static final int STATEMENT_DAYS = 30;
+
     private final WalletRepository walletRepository;
     private final Clock clock;
 
@@ -22,7 +24,7 @@ public final class GetStatementUseCase {
 
     public List<Transaction> execute(String accountId) {
         List<Transaction> allTransactions = walletRepository.getStatement(accountId);
-        Instant cutoff = clock.instant().minus(30, ChronoUnit.DAYS);
+        Instant cutoff = clock.instant().minus(STATEMENT_DAYS, ChronoUnit.DAYS);
 
         List<Transaction> filtered = new ArrayList<>();
         for (Transaction tx : allTransactions) {
@@ -31,7 +33,10 @@ public final class GetStatementUseCase {
             }
         }
 
-        filtered.sort(Comparator.comparing(Transaction::getTimestamp).reversed());
+        filtered.sort(Comparator
+                .comparing(Transaction::getTimestamp)
+                .reversed()
+                .thenComparing(Transaction::getId, Comparator.reverseOrder()));
         return Collections.unmodifiableList(filtered);
     }
 }

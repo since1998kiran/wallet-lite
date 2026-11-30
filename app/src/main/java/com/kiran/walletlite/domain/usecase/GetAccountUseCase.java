@@ -11,6 +11,10 @@ public final class GetAccountUseCase {
     }
 
     public Account execute(String accountId) {
-        return walletRepository.getAccount(accountId);
+        Account account = walletRepository.getAccount(accountId);
+        if (account == null) {
+            throw new AccountNotFoundException(accountId);
+        }
+        return account;
     }
 }

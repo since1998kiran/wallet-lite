@@ -9,4 +9,5 @@ public interface WalletRepository {
     List<Account> getAccounts();
     Account getAccount(String accountId);
     List<Transaction> getStatement(String accountId);
+    List<Transaction> getTransactions(String accountId);
 }
