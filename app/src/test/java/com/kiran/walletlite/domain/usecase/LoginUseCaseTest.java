@@ -101,4 +101,13 @@ public class LoginUseCaseTest {
 
         assertNull(fakeAuthRepository.getLastCredentials());
     }
+
+    @Test
+    public void execute_validCredentials_repositoryReportsLoggedIn() {
+        fakeAuthRepository.setShouldSucceed(true);
+
+        loginUseCase.execute(TestCredentials.VALID_EMAIL, TestCredentials.VALID_PASSWORD);
+
+        assertTrue(fakeAuthRepository.isLoggedIn());
+    }
 }
