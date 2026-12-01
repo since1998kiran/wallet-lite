@@ -50,7 +50,9 @@ Only AndroidX libraries (AppCompat, Material, ConstraintLayout, RecyclerView, Li
 - **Known issues**: None
 
 ## 8. Trade-offs
-**Kept simple**: Mock auth, in-memory data, 3 fixed currencies, fixed 30-day window, no pagination, basic error handling, minimal UI polish.
+- **Kept simple**: Mock auth, in-memory data, 3 fixed currencies, fixed 30-day window, no pagination, basic error handling, minimal UI polish.
+- **Would improve for production**: Real backend (JWT/OAuth2), Room persistence, pagination, multi-currency with rates, biometric auth, retry/offline logic, accessibility, CI/CD.
+- **Considered but not implemented**: Coroutines/Flow, Hilt/Koin, Jetpack Compose, Room, Retrofit, Mockito, Paging 3 — omitted per "less is more" guideline.
 
 ---
 
