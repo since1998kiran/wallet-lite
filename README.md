@@ -52,10 +52,6 @@ Only AndroidX libraries (AppCompat, Material, ConstraintLayout, RecyclerView, Li
 ## 8. Trade-offs
 **Kept simple**: Mock auth, in-memory data, 3 fixed currencies, fixed 30-day window, no pagination, basic error handling, minimal UI polish.
 
-**Would add for production**: Real backend (JWT/OAuth2), Room persistence, pagination, multi-currency with rates, biometric auth, retry/offline logic, accessibility, CI/CD.
-
-**Considered but not implemented**: Coroutines/Flow, Hilt/Koin, Jetpack Compose, Room, Retrofit, Mockito, Paging 3 — omitted per "less is more" guideline.
-
 ---
 
 **Tests**: 14 classes covering login (success/failure/empty), accounts, transactions (30-day filter, ordering), formatters, edge cases. Run with `./gradlew test`.
